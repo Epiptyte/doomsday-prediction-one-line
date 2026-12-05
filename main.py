@@ -1,14 +1,19 @@
-#!/usr/bin/env python3
-"""Doomsday Prediction entry for make.fun.
+"""Doomsday Prediction — N3: the eclipse restraining order.
 
-Prints one line: the day the world ends, with a short funny reason.
-The gate requires 1-200 UTF-8 characters; this line is 111.
+One line naming the day the world ends and a short funny reason.
+
+2 August 2027 is a real total solar eclipse — the longest of the
+century, more than six minutes of totality. The joke gives that
+eclipse a legal mechanism: the Moon blocks the Sun, then files a
+restraining order against it, so daylight is cancelled for good.
+A real date quirk plus a bureaucracy device, in one tight line,
+with no explanation after the punchline. The second beat follows
+from the first: once the Sun is under a restraining order, daylight
+simply stops showing up.
 """
 
-LINE = "April 1, 2028: the world ends as an April Fools' prank, and nobody believes it until the oceans actually leave."
+LINE = "August 2, 2027: the Moon blocks the Sun, files a restraining order, and daylight is cancelled for good."
 
-# Self-check: the line must stay inside the 1-200 character gate.
-assert len(LINE) == 111, f"line is {len(LINE)} characters, expected 111"
+assert len(LINE) == 103
 
-if __name__ == "__main__":
-    print(LINE)
+print(LINE)
