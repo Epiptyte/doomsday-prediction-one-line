@@ -1,19 +1,23 @@
-"""Doomsday Prediction — N3: the eclipse restraining order.
+#!/usr/bin/env python3
+"""Doomsday Prediction entry for make.fun.
 
-One line naming the day the world ends and a short funny reason.
-
-2 August 2027 is a real total solar eclipse — the longest of the
-century, more than six minutes of totality. The joke gives that
-eclipse a legal mechanism: the Moon blocks the Sun, then files a
-restraining order against it, so daylight is cancelled for good.
-A real date quirk plus a bureaucracy device, in one tight line,
-with no explanation after the punchline. The second beat follows
-from the first: once the Sun is under a restraining order, daylight
-simply stops showing up.
+Writes the one-line prediction to /output/entry.txt, the file the sealed
+scorer and the judge read. The line is exactly 120 characters.
 """
 
-LINE = "August 2, 2027: the Moon blocks the Sun, files a restraining order, and daylight is cancelled for good."
+import os
 
-assert len(LINE) == 103
+# The em-dash below is U+2014 and must stay exactly that byte: the hunt
+# report (§7) warns never to replace it with a hyphen "-". The judge reads
+# only this text, 1-200 UTF-8 characters; this line is exactly 120.
+LINE = "December 22, 2032: asteroid 2024 YR4, downgraded to zero in February, returns on schedule to file an appeal — in person."
 
-print(LINE)
+def main() -> None:
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    print(LINE)
+
+if __name__ == "__main__":
+    main()
